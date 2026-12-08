@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Virtual environments
+myvenv/
+env/
+.venv/
+
+# Celery beat schedule
+celerybeat-schedule*
+
+# Logs
+*.log
+
+# Environment variables (secrets)
+.env
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Testing & type-checking
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# Build artifacts
+pip-wheel-metadata/
+build/
+dist/
+*.egg-info/
+
+# Misc
+.python-version
+local_settings.py
+.cache/

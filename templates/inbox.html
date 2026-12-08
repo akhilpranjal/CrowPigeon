@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}CrowPigeon | Inbox{% endblock %}
+
+{% block page_decor %}
+    <div class="backdrop-orb backdrop-orb-right" aria-hidden="true"></div>
+{% endblock %}
+
+{% block content %}
+    <section class="inbox-wrap">
+        <header class="inbox-header">
+            <p class="eyebrow">Owner Inbox</p>
+            <h1>Join Requests</h1>
+            <p>Review pending room requests and approve or reject access.</p>
+        </header>
+
+        {% if requests %}
+            <ul class="request-list" aria-label="Pending room access requests">
+                {% for req in requests %}
+                    <li class="request-item">
+                        <div class="request-item-top">
+                            <p class="request-user">{{ req.username }}</p>
+                            <p class="request-room">{{ req.room.name }}</p>
+                        </div>
+                        <div class="button-row">
+                            <form method="post" action="/approve/{{ req.id }}/">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button class="btn btn-success" type="submit">Approve</button>
+                            </form>
+                            <form method="post" action="/reject/{{ req.id }}/">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                                <button class="btn btn-danger" type="submit">Reject</button>
+                            </form>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty-note">No pending requests right now.</p>
+        {% endif %}
+
+        <div class="button-row">
+            {% if current_room %}
+                <a href="/room/" class="btn btn-secondary">Back to Room</a>
+            {% else %}
+                <a href="/" class="btn btn-secondary">Back Home</a>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
