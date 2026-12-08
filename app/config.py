@@ -32,6 +32,13 @@ def _list(name, default):
 DEBUG = _flag('DEBUG')
 ALLOWED_HOSTS = _list('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 
+# Render exposes the service's public hostname in RENDER_EXTERNAL_HOSTNAME.
+# Accept it automatically so a missing ALLOWED_HOSTS entry cannot reject
+# real traffic (HTTP) or WebSocket connections (Origin check).
+_render_host = os.getenv('RENDER_EXTERNAL_HOSTNAME', '').strip()
+if _render_host and _render_host.lower() not in {host.lower() for host in ALLOWED_HOSTS}:
+    ALLOWED_HOSTS.append(_render_host)
+
 # ---------------------------------------------------------------------------
 # Database
 # ---------------------------------------------------------------------------
